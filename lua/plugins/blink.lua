@@ -2,7 +2,8 @@ return {
     'saghen/blink.cmp',
     dependencies = 'rafamadriz/friendly-snippets',
 
-    version = '*',
+    -- blink.compat 2.* pairs with blink.cmp 1.*; single source of truth.
+    version = '1.*',
 
     opts = {
         -- 'default' for mappings similar to built-in completion

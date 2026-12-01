@@ -1,6 +1,9 @@
 return {
     'nvim-telescope/telescope.nvim',
-    tag = '0.1.8',
+    -- `tag` is a hard pin: `:Lazy update` can never move it. A semver range
+    -- tracks the 0.2.x line instead, with lazy-lock.json still pinning the
+    -- exact commit. 0.2.0 raised the floor to Nvim 0.10.4.
+    version = '^0.2',
     dependencies = { 'nvim-lua/plenary.nvim',
         { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' }
     },

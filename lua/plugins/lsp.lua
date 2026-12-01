@@ -1,15 +1,16 @@
 return {
-    -- Mason
+    -- Mason. The project moved from williamboman to the mason-org org;
+    -- GitHub still redirects, but lazy keys specs by url, so name it directly.
     {
-        "williamboman/mason.nvim",
+        "mason-org/mason.nvim",
         opts = { ui = { border = "rounded" } },
     },
 
     -- Bridge Mason and LSP config
     {
-        "williamboman/mason-lspconfig.nvim",
+        "mason-org/mason-lspconfig.nvim",
         dependencies = {
-            "williamboman/mason.nvim",
+            "mason-org/mason.nvim",
             "neovim/nvim-lspconfig",
         },
         opts = {

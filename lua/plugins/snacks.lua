@@ -21,6 +21,11 @@ return {
                     },
                 },
             },
+            -- Inside snacks.nvim opts:
+            zen = {
+                enabled = true,
+                win = { width = 80 },
+            },
         },
     },
     {

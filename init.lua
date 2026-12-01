@@ -12,6 +12,9 @@ vim.keymap.set("n", "<M-q>", "<cmd>cclose<CR>")
 
 vim.keymap.set("n", "<leader>-", "<cmd>Oil<CR>")
 
+-- snacks zen (for MD in particular)
+vim.keymap.set("n", "<leader>z", function() Snacks.zen() end, { desc="Edit in zen mode" })
+
 vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highligh when yanking copying text',
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
@@ -37,6 +40,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end
     end,
     desc = 'LSP: Disable Ruff capabilities in favor of pyright',
+})
+
+-- line wrapping in MD files
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "markdown",
+    callback = function()
+        vim.opt_local.wrap = true
+        vim.opt_local.linebreak = true -- breaks lines cleanly at word boundaries instead of mid-word
+        vim.opt_local.textwidth = 80
+    end,
 })
 
 

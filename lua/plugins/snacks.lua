@@ -1,6 +1,11 @@
 return {
     {
         "folke/snacks.nvim",
+        init = function()
+            if vim.env.TERM_PROGRAM == "rex" then
+                vim.env.SNACKS_GHOSTTY = "true"
+            end
+        end,
         priority = 1000,
         lazy = false,
         opts = {
